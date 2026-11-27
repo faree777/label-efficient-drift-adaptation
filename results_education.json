@@ -1,0 +1,50 @@
+{
+  "author_err": 0.6555423757113412,
+  "calibrated_err": 0.1639029145076628,
+  "author_corr": 0.6637661332627915,
+  "calibrated_corr": 0.975757403192301,
+  "mastery": {
+    "random": 12.5,
+    "adaptive (author label)": 9.0,
+    "adaptive (calibrated)": 8.0,
+    "adaptive (TRUE b, oracle)": 7.0
+  },
+  "sample_size_curve": [
+    {
+      "n_students": 10,
+      "cal_err": 0.6412413764959305,
+      "author_err": 0.6555423757113412,
+      "better": true
+    },
+    {
+      "n_students": 25,
+      "cal_err": 0.471696347061443,
+      "author_err": 0.6555423757113412,
+      "better": true
+    },
+    {
+      "n_students": 50,
+      "cal_err": 0.27655685697518245,
+      "author_err": 0.6555423757113412,
+      "better": true
+    },
+    {
+      "n_students": 100,
+      "cal_err": 0.21953903057493196,
+      "author_err": 0.6555423757113412,
+      "better": true
+    },
+    {
+      "n_students": 200,
+      "cal_err": 0.19550060732429309,
+      "author_err": 0.6555423757113412,
+      "better": true
+    },
+    {
+      "n_students": 400,
+      "cal_err": 0.1639029145076628,
+      "author_err": 0.6555423757113412,
+      "better": true
+    }
+  ]
+}

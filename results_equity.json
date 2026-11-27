@@ -1,0 +1,157 @@
+{
+  "aggregate": {
+    "fixed": {
+      "mastery_rate": 0.937,
+      "mean_items": 17.14
+    },
+    "random": {
+      "mastery_rate": 0.923,
+      "mean_items": 17.7185
+    },
+    "adaptive": {
+      "mastery_rate": 0.999,
+      "mean_items": 7.5305
+    }
+  },
+  "by_band": {
+    "fixed": {
+      "bottom 25%": {
+        "n": 500,
+        "mastery_rate": 0.748,
+        "ci": 0.029478734881201937,
+        "mean_items": 38.83
+      },
+      "lower-mid": {
+        "n": 500,
+        "mastery_rate": 1.0,
+        "ci": 0.0,
+        "mean_items": 16.116
+      },
+      "upper-mid": {
+        "n": 500,
+        "mastery_rate": 1.0,
+        "ci": 0.0,
+        "mean_items": 9.592
+      },
+      "top 25%": {
+        "n": 500,
+        "mastery_rate": 1.0,
+        "ci": 0.0,
+        "mean_items": 4.022
+      }
+    },
+    "random": {
+      "bottom 25%": {
+        "n": 500,
+        "mastery_rate": 0.692,
+        "ci": 0.0346309167864097,
+        "mean_items": 38.27
+      },
+      "lower-mid": {
+        "n": 500,
+        "mastery_rate": 1.0,
+        "ci": 0.0,
+        "mean_items": 16.942
+      },
+      "upper-mid": {
+        "n": 500,
+        "mastery_rate": 1.0,
+        "ci": 0.0,
+        "mean_items": 11.018
+      },
+      "top 25%": {
+        "n": 500,
+        "mastery_rate": 1.0,
+        "ci": 0.0,
+        "mean_items": 4.644
+      }
+    },
+    "adaptive": {
+      "bottom 25%": {
+        "n": 500,
+        "mastery_rate": 0.996,
+        "ci": 0.004718547966735342,
+        "mean_items": 12.726
+      },
+      "lower-mid": {
+        "n": 500,
+        "mastery_rate": 1.0,
+        "ci": 0.0,
+        "mean_items": 8.842
+      },
+      "upper-mid": {
+        "n": 500,
+        "mastery_rate": 1.0,
+        "ci": 0.0,
+        "mean_items": 6.052
+      },
+      "top 25%": {
+        "n": 500,
+        "mastery_rate": 1.0,
+        "ci": 0.0,
+        "mean_items": 2.502
+      }
+    }
+  },
+  "guarded": {
+    "aggregate_mastery": 0.999,
+    "by_band": {
+      "bottom 25%": {
+        "n": 500,
+        "mastery_rate": 0.996,
+        "ci": 0.004718547966735342,
+        "mean_items": 12.726
+      },
+      "lower-mid": {
+        "n": 500,
+        "mastery_rate": 1.0,
+        "ci": 0.0,
+        "mean_items": 8.842
+      },
+      "upper-mid": {
+        "n": 500,
+        "mastery_rate": 1.0,
+        "ci": 0.0,
+        "mean_items": 6.052
+      },
+      "top 25%": {
+        "n": 500,
+        "mastery_rate": 1.0,
+        "ci": 0.0,
+        "mean_items": 2.502
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "frustration": 0.0,
+      "fixed_bottom": 0.98,
+      "adaptive_bottom": 0.996,
+      "gain": 0.016000000000000014
+    },
+    {
+      "frustration": 0.15,
+      "fixed_bottom": 0.892,
+      "adaptive_bottom": 0.996,
+      "gain": 0.10399999999999998
+    },
+    {
+      "frustration": 0.35,
+      "fixed_bottom": 0.744,
+      "adaptive_bottom": 0.996,
+      "gain": 0.252
+    },
+    {
+      "frustration": 0.6,
+      "fixed_bottom": 0.4,
+      "adaptive_bottom": 0.996,
+      "gain": 0.596
+    },
+    {
+      "frustration": 1.0,
+      "fixed_bottom": 0.192,
+      "adaptive_bottom": 0.996,
+      "gain": 0.804
+    }
+  ]
+}

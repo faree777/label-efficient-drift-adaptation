@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Measurement Decides the Answer · Research Projects</title>
+<meta name="description" content="Research project: When the Measurement Decides the Answer">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body style="--accent:var(--ink-c)">
+<div class="topbar"><div class="topbar-inner">
+  <a class="back" href="../">← All projects</a>
+  <nav></nav>
+</div></div>
+<div class="container hero">
+  <p class="kicker">Project 03</p>
+  <h1>When the Measurement Decides the Answer</h1>
+  <p class="lede">Difficulty calibration, adaptive sequencing, and label-efficient drift adaptation.</p>
+  
+  <div class="downloads"><a class="dl-btn" href="report.pdf">Full report (PDF)</a><a class="dl-btn" href="architecture.pdf">Architecture diagram (PDF)</a><a class="dl-btn" href="README.md">Raw README (Markdown)</a></div>
+</div><div class="container content"><p>Three strands around a single theme: what happens when the labels a system trains on are cheaper and worse than the labels it assumes. Two strands are in computing education, where the labels are instructor-assigned exercise difficulties, and one is in intrusion detection, where the labels are analyst adjudications of traffic.</p>
+<p><img src="architecture.png" alt="Architecture diagram" loading="lazy"></p>
+<h3 id="1-instructor-difficulty-labels-are-badly-calibrated-and-cheaply-fixable">1. Instructor difficulty labels are badly calibrated, and cheaply fixable</h3>
+<p>Author-assigned difficulty labels carry a mean absolute error of <strong>0.6555</strong> against empirically calibrated difficulty at <strong>0.1639</strong>, a 75% reduction. On the hardest items the authors <strong>underrate</strong> difficulty by <strong>0.74 SD</strong>, which is the curse of knowledge reproduced in a measurable setting. Calibration needs roughly <strong>25 students</strong> per item before the picture is unambiguous.</p>
+<p>The consequence is sequencing. Adaptive sequencing on calibrated labels reaches mastery in <strong>8.0</strong> exercises, against <strong>9.0</strong> on author labels and <strong>7.0</strong> with true difficulty, so calibration recovers about half the available gap.</p>
+<h3 id="2-the-benefit-of-adaptive-sequencing-is-governed-by-one-measurable-parameter">2. The benefit of adaptive sequencing is governed by one measurable parameter</h3>
+<p>Aggregate mastery over five independent cohorts of 400 simulated students:</p>
+<div class="table-wrap"><table><thead><tr><th>policy</th><th>mastery rate</th><th>mean items</th></tr></thead><tbody><tr><td>fixed curriculum</td><td>0.937</td><td>17.1</td></tr><tr><td>random</td><td>0.923</td><td>17.7</td></tr><tr><td>adaptive</td><td><strong>0.999</strong></td><td><strong>7.5</strong></td></tr></tbody></table></div>
+<p>The same data split by incoming ability tells a different story:</p>
+<div class="table-wrap"><table><thead><tr><th>policy</th><th><strong>bottom 25%</strong></th><th>lower-mid</th><th>upper-mid</th><th>top 25%</th></tr></thead><tbody><tr><td>fixed</td><td>0.748 ± 0.029</td><td>1.000</td><td>1.000</td><td>1.000</td></tr><tr><td>random</td><td>0.692 ± 0.035</td><td>1.000</td><td>1.000</td><td>1.000</td></tr><tr><td><strong>adaptive</strong></td><td><strong>0.996 ± 0.005</strong></td><td>1.000</td><td>1.000</td><td>1.000</td></tr></tbody></table></div>
+<p>All three intervals in the bottom quartile are disjoint. The aggregate gain is <strong>+0.062</strong>, the top quartile gains <strong>+0.000</strong>, and the bottom quartile gains <strong>+0.248</strong>. Reporting a mean hides the result in both directions: it can conceal harm, and here it conceals the benefit, by a factor of four, in the band a retention-focused programme exists to serve.</p>
+<p><strong>This is conditional, and the condition is the finding.</strong> The model rests on a frustration penalty, the cost of putting an item far above a student's level. Sweeping that penalty moves the adaptive advantage from <strong>+0.016</strong> at zero to <strong>+0.804</strong> at 1.0. So the honest claim is not "adaptive sequencing helps" but "the benefit of adaptive sequencing is governed by one parameter that a real deployment can measure", which is a question an instructor can answer about their own students.</p>
+<p><img src="figure_equity.png" alt="Adaptive gain by incoming ability" loading="lazy"></p>
+<h3 id="3-label-efficient-drift-adaptation-trades-aggregate-detection-for-novelty">3. Label-efficient drift adaptation trades aggregate detection for novelty</h3>
+<p>On KDD Cup 99, uncertainty sampling is <strong>worse</strong> on aggregate F1 (<strong>0.8020</strong> against 0.8558) and <strong>better</strong> on new-family recall (<strong>0.2702</strong> against 0.2118), both with disjoint intervals. It is not a better strategy, it is a different operating point, and which one you want depends on whether you are trying to hold the line or catch what you have not seen before.</p>
+<p>At the dataset's true <strong>13,371:1</strong> imbalance across 494,021 rows, aggregate F1 saturates above <strong>0.994</strong> and stops discriminating between strategies at all, which is a statement about the metric rather than about the strategies.</p>
+<p><strong>Two data-loading bugs reversed these conclusions twice</strong> before the final version. One was <code>.strip(&quot;b&#x27;.&quot;)</code> on dataset labels, which strips a character set rather than a prefix and renamed <code>back.</code> to <code>ack</code>, so a scheduled attack family matched zero rows and 2,203 instances were silently dropped. The other one-hot encoded the numeric columns, because <code>fetch_kddcup99</code> returns every column as <code>object</code> dtype, producing 6,310 features where there should have been 113. Separately, a hand-set PSI drift threshold that was 19× too high had been manufacturing a false "drift-triggering saves labels" result until it was calibrated against a null distribution.</p>
+<h3 id="scope">Scope</h3>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>students</strong></td><td><strong>simulated</strong> from an IRT model, no human subjects</td></tr><tr><td><strong>IDS data</strong></td><td>KDD Cup 99, both regimes: capped at 6,000/class (286:1) and uncapped at the true 13,371:1 (494,021 rows)</td></tr><tr><td><strong>replication</strong></td><td>5 seeds for the education arms, 3 to 6 for the IDS arm, 95% CIs</td></tr><tr><td><strong>shows</strong></td><td>author difficulty labels are badly calibrated and cheaply fixable, and adaptive gain is parameter-dependent</td></tr><tr><td><strong>does not show</strong></td><td>anything about real learners, or per-family behaviour beyond the twelve scheduled families</td></tr></tbody></table></div>
+<h3 id="running-it">Running it</h3>
+<pre><code>pip install -r requirements.txt
+python experiment.py             # drift adaptation, synthetic
+python experiment_education.py   # difficulty calibration
+python experiment_equity.py      # where the adaptive gain lands
+python experiment_real.py        # KDD Cup 99 arm</code></pre>
+<div class="table-wrap"><table><thead><tr><th>script</th><th>runtime</th><th>outputs</th></tr></thead><tbody><tr><td><code>experiment.py</code></td><td>~50 s</td><td><code>results.json</code>, <code>figure_drift.png</code></td></tr><tr><td><code>experiment_education.py</code></td><td>~40 s</td><td><code>results_education.json</code>, <code>figure_education.png</code></td></tr><tr><td><code>experiment_equity.py</code></td><td>~1 min</td><td><code>results_equity.json</code>, <code>figure_equity.png</code></td></tr><tr><td><code>experiment_real.py</code></td><td>~4 min</td><td><code>results_real.json</code>, <code>figure_real_drift.png</code></td></tr></tbody></table></div>
+<p>CPU only. The real-data arm downloads KDD Cup 99 (~18 MB) once and caches it.</p>
+<h3 id="full-write-up">Full write-up</h3>
+<p>The complete report, with the calibration curves, the per-family recall breakdown and the full account of both loader bugs, is in <strong><a href="report.pdf">report.pdf</a></strong>. The architecture diagram is also available as <a href="architecture.pdf">architecture.pdf</a>. The report’s closing section states the limitations of every result in full.</p><h2 id="result-figures">Result figures</h2><p>Plots produced by the experiment scripts in this folder, referenced from the full report.</p><div class="figs"><figure class="fig-card"><img src="figure_drift.png" alt="Drift" loading="lazy"><figcaption>Drift</figcaption></figure><figure class="fig-card"><img src="figure_education.png" alt="Education" loading="lazy"><figcaption>Education</figcaption></figure><figure class="fig-card"><img src="figure_equity.png" alt="Equity" loading="lazy"><figcaption>Equity</figcaption></figure><figure class="fig-card"><img src="figure_real_drift.png" alt="Real drift" loading="lazy"><figcaption>Real drift</figcaption></figure></div></div><footer><div class="container">
+  Nine research projects &middot; built as static pages from each project's README.
+</div></footer>
+</body>
+</html>
